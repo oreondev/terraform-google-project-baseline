@@ -1,5 +1,6 @@
 variable "project_id" {
-  type = string
+  description = "ID of the existing project to configure. The module does not create the project."
+  type        = string
 }
 
 variable "activate_apis" {
@@ -36,8 +37,9 @@ variable "audit_log_bucket_name" {
 }
 
 variable "audit_log_bucket_location" {
-  type    = string
-  default = "EU"
+  description = "Location of the audit log bucket (a multi-region such as EU or US, or a region)."
+  type        = string
+  default     = "EU"
 }
 
 variable "audit_log_retention_days" {
@@ -65,13 +67,15 @@ variable "billing_account" {
 }
 
 variable "monthly_budget" {
-  type    = number
-  default = 1000
+  description = "Monthly budget amount for the project, in budget_currency_code."
+  type        = number
+  default     = 1000
 }
 
 variable "budget_currency_code" {
-  type    = string
-  default = "USD"
+  description = "Currency of the budget. It must match the billing account currency."
+  type        = string
+  default     = "USD"
 }
 
 variable "budget_thresholds" {
@@ -93,6 +97,7 @@ variable "essential_contacts" {
 }
 
 variable "labels" {
-  type    = map(string)
-  default = {}
+  description = "Labels added to the audit log bucket."
+  type        = map(string)
+  default     = {}
 }

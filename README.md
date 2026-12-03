@@ -19,7 +19,7 @@ It is deliberately small. It does not create projects (use a project factory or 
 
 ```hcl
 module "baseline" {
-  source     = "github.com/oreondev/terraform-google-project-baseline"
+  source     = "github.com/oreondev/terraform-google-project-baseline?ref=v0.1.1"
   project_id = "my-product-prod"
 
   iam_members = {
@@ -46,7 +46,7 @@ The principal running Terraform needs project editor (or the specific roles) on 
 
 ## Validation
 
-`terraform fmt -check`, `init -backend=false` and `validate` on the example run in CI.
+`terraform fmt -check`, `init -backend=false` and `validate` on the example run in CI. `tflint` and `trivy config` run as well; HIGH and CRITICAL findings fail the build, and the one accepted finding (if any) carries a `trivy:ignore` comment with its reason.
 
 ## Why
 
