@@ -19,7 +19,7 @@ It is deliberately small. It does not create projects (use a project factory or 
 
 ```hcl
 module "baseline" {
-  source     = "github.com/oreondev/terraform-google-project-baseline?ref=v0.1.1"
+  source     = "github.com/oreondev/terraform-google-project-baseline?ref=v0.1.2"
   project_id = "my-product-prod"
 
   iam_members = {

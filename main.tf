@@ -1,13 +1,3 @@
-terraform {
-  required_version = ">= 1.5"
-  required_providers {
-    google = {
-      source  = "hashicorp/google"
-      version = ">= 5.0"
-    }
-  }
-}
-
 data "google_project" "this" {
   project_id = var.project_id
 }
@@ -184,14 +174,3 @@ resource "google_essential_contacts_contact" "this" {
   depends_on                          = [google_project_service.apis]
 }
 
-output "project_number" {
-  value = data.google_project.this.number
-}
-
-output "audit_log_bucket" {
-  value = var.audit_log_bucket_name != null ? google_storage_bucket.audit[0].name : null
-}
-
-output "notification_channel_ids" {
-  value = [for c in google_monitoring_notification_channel.email : c.id]
-}
