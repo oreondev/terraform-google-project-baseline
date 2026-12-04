@@ -1,5 +1,7 @@
 # terraform-google-project-baseline
 
+[![Terraform Registry](https://img.shields.io/badge/registry-oreondev%2Fproject--baseline%2Fgoogle-7B42BC?logo=terraform)](https://registry.terraform.io/modules/oreondev/project-baseline/google)
+
 The things every Google Cloud project should have before the first workload lands, in one module: the right APIs enabled, group-based IAM, log retention, audit logs in a bucket that cannot be quietly emptied, a budget with alerts, a first alert policy that proves the notification channel works, and essential contacts so Google's security and billing emails reach a human.
 
 It is deliberately small. It does not create projects (use a project factory or `google_project` for that), does not touch organisation policies, and never removes IAM bindings it did not create.
@@ -19,7 +21,8 @@ It is deliberately small. It does not create projects (use a project factory or 
 
 ```hcl
 module "baseline" {
-  source     = "github.com/oreondev/terraform-google-project-baseline?ref=v0.1.2"
+  source     = "oreondev/project-baseline/google"
+  version    = "~> 0.1"
   project_id = "my-product-prod"
 
   iam_members = {
